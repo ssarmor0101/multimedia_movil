@@ -178,15 +178,6 @@ fun Principal(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Opción: Autenticación / Inicio de Sesión
-        MenuItemCard(
-            title = if (currentUser != null) stringResource(R.string.inicio_sesion) else stringResource(R.string.inicio_sesion_titulo),
-            icon = Icons.Default.AccountCircle,
-            onClick = { navController.navigate(RutasNavegacion.InicioSesion.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
         // Opción: Configuración -> Navega a la ruta "configuracion"
         MenuItemCard(
             title = stringResource(R.string.configuracion),
