@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "134247686344",
+    "project_id": "temporal-control-v",
+    "storage_bucket": "temporal-control-v.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134247686344:android:e440b13a751f2e9c9c45fd",
+        "android_client_info": {
+          "package_name": "es.alan_turing.linkfp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDe3fEivNyPTOPOP3ePs4k0ZyjDlFirQ9Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
