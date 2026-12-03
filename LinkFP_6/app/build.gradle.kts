@@ -42,8 +42,7 @@ android {
 dependencies {
     implementation(libs.firebase.auth)
     // Jetpack Compose
-    implementation("androidx.activity:activity-compose:1.4.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:1.0.0-alpha07")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation("androidx.compose.runtime:runtime-livedata:1.0.4")
     // Retrofit & OkHttp
     implementation(libs.retrofit)
@@ -84,4 +83,9 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
+
+    // Room Database
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 }

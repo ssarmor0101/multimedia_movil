@@ -64,4 +64,22 @@
     <string name="auth_error_generico">Error en la autenticación: %1$s</string>
     <string name="ocultar_contrasenia">Ocultar contraseña</string>
     <string name="mostrar_contrasenia">Mostrar contraseña</string>
+
+    <!-- Tareas y Room -->
+    <string name="tareas">Mis Tareas</string>
+    <string name="tareas_titulo">Gestión de Tareas</string>
+    <string name="nueva_tarea">Nueva Tarea</string>
+    <string name="anadir_tarea">Añadir Tarea</string>
+    <string name="titulo_tarea">Título</string>
+    <string name="descripcion_tarea">Descripción (Opcional)</string>
+    <string name="sin_tareas">No hay tareas registradas. ¡Añade una!</string>
+    <string name="tarea_completada">Completada</string>
+    <string name="tarea_pendiente">Pendiente</string>
+    <string name="eliminar_tarea">Eliminar Tarea</string>
+    <string name="guardar_tarea">Guardar</string>
+    <string name="campo_titulo_requerido">El título no puede estar vacío</string>
+
+    <!-- Cajón de Navegación -->
+    <string name="cajon_navegacion">Menú de Navegación</string>
+    <string name="cajon_encabezado">LinkFP - Menú</string>
 </resources>

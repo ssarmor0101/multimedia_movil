@@ -47,4 +47,7 @@ sealed class RutasNavegacion(val route: String) {
 
     /** Ruta de la pantalla de registro de usuario con Firebase */
     data object Registro : RutasNavegacion("registro")
+
+    /** Ruta de la pantalla de gestión de tareas con Room */
+    data object Tareas : RutasNavegacion("tareas")
 }

@@ -8,6 +8,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import es.alan_turing.linkfp.model.ConfiguracionDataStore
+import es.alan_turing.linkfp.model.tareas.BaseDatosMisTareas
+import es.alan_turing.linkfp.model.tareas.ContenedorMisTareas
+import es.alan_turing.linkfp.model.tareas.ContenedorMisTareasApp
+import es.alan_turing.linkfp.model.tareas.DaoMisTareas
+import es.alan_turing.linkfp.model.tareas.RepositorioMisTareas
+import es.alan_turing.linkfp.model.tareas.RepositorioMisTareasOffline
 import javax.inject.Singleton
 
 /**
@@ -17,8 +23,8 @@ import javax.inject.Singleton
  *
  * 1. ¿QUÉ HACE ESTE MÓDULO?:
  *    [AppModule] es un módulo de Dagger Hilt encargado de proveer las dependencias de ámbito global
- *    (Singleton) para toda la aplicación, como la persistencia con [ConfiguracionDataStore] y
- *    el servicio de autenticación [FirebaseAuth].
+ *    (Singleton) para toda la aplicación, como la persistencia con [ConfiguracionDataStore],
+ *    el servicio de autenticación [FirebaseAuth] y la base de datos Room [BaseDatosMisTareas].
  *
  * 2. CÓMO FUNCIONA CON HILT:
  *    - La anotación `@Module` le indica a Hilt que esta clase contiene instrucciones de suministro.
@@ -33,9 +39,6 @@ object AppModule {
 
     /**
      * Provee la instancia única de [ConfiguracionDataStore] inyectando el contexto de la aplicación.
-     *
-     * @param context Contexto global de la aplicación ([ApplicationContext]).
-     * @return Instancia singleton de [ConfiguracionDataStore].
      */
     @Provides
     @Singleton
@@ -45,8 +48,6 @@ object AppModule {
 
     /**
      * Provee la instancia singleton de [FirebaseAuth] para la gestión de autenticación.
-     *
-     * @return Instancia activa de [FirebaseAuth].
      */
     @Provides
     @Singleton
@@ -57,4 +58,40 @@ object AppModule {
             FirebaseAuth.getInstance()
         }
     }
+
+    /**
+     * Provee la instancia singleton de la base de datos Room de tareas.
+     */
+    @Provides
+    @Singleton
+    fun provideBaseDatosMisTareas(
+        @ApplicationContext context: Context
+    ): BaseDatosMisTareas = BaseDatosMisTareas.obtenerBaseDatos(context)
+
+    /**
+     * Provee la instancia del DAO de tareas.
+     */
+    @Provides
+    @Singleton
+    fun provideDaoMisTareas(
+        database: BaseDatosMisTareas
+    ): DaoMisTareas = database.daoMisTareas()
+
+    /**
+     * Provee el repositorio de tareas offline respaldado por Room.
+     */
+    @Provides
+    @Singleton
+    fun provideRepositorioMisTareas(
+        dao: DaoMisTareas
+    ): RepositorioMisTareas = RepositorioMisTareasOffline(dao)
+
+    /**
+     * Provee el contenedor de dependencias manual de tareas.
+     */
+    @Provides
+    @Singleton
+    fun provideContenedorMisTareas(
+        @ApplicationContext context: Context
+    ): ContenedorMisTareas = ContenedorMisTareasApp(context)
 }

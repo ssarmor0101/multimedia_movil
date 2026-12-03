@@ -65,4 +65,22 @@
     <string name="auth_error_generico">Authentication error: %1$s</string>
     <string name="ocultar_contrasenia">Hide password</string>
     <string name="mostrar_contrasenia">Show password</string>
+
+    <!-- Tasks & Room -->
+    <string name="tareas">My Tasks</string>
+    <string name="tareas_titulo">Task Management</string>
+    <string name="nueva_tarea">New Task</string>
+    <string name="anadir_tarea">Add Task</string>
+    <string name="titulo_tarea">Title</string>
+    <string name="descripcion_tarea">Description (Optional)</string>
+    <string name="sin_tareas">No tasks recorded. Add one!</string>
+    <string name="tarea_completada">Completed</string>
+    <string name="tarea_pendiente">Pending</string>
+    <string name="eliminar_tarea">Delete Task</string>
+    <string name="guardar_tarea">Save</string>
+    <string name="campo_titulo_requerido">Title cannot be empty</string>
+
+    <!-- Navigation Drawer -->
+    <string name="cajon_navegacion">Navigation Menu</string>
+    <string name="cajon_encabezado">LinkFP - Menu</string>
 </resources>

@@ -109,5 +109,10 @@ fun NavegacionApp(
         composable(RutasNavegacion.Pokedex.route) {
             Pokedex(navController = navController)
         }
+
+        // Pantalla Mis Tareas (Room SQLite)
+        composable(RutasNavegacion.Tareas.route) {
+            Tareas(navController = navController)
+        }
     }
 }

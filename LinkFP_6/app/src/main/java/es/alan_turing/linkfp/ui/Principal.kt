@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.TaskAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -177,6 +178,24 @@ fun Principal(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Opción: Mis Tareas (Room SQLite) -> Navega a la ruta "tareas"
+        MenuItemCard(
+            title = stringResource(R.string.tareas),
+            icon = Icons.Default.TaskAlt,
+            onClick = { navController.navigate(RutasNavegacion.Tareas.route) },
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Opción: Pokédex -> Navega a la ruta "pokedex"
+        MenuItemCard(
+            title = stringResource(R.string.pokedex),
+            icon = Icons.Default.CatchingPokemon,
+            onClick = { navController.navigate(RutasNavegacion.Pokedex.route) },
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Opción: Configuración -> Navega a la ruta "configuracion"
         MenuItemCard(
