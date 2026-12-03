@@ -1,6 +1,7 @@
 package es.alan_turing.linkfp.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -231,7 +232,8 @@ private fun ElementoTarea(
     )
 
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth()
+            .clickable(onClick = onToggleCompletada),
         colors = CardDefaults.elevatedCardColors(
             containerColor = containerColor
         )
