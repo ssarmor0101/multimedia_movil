@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name" translatable="false">LinkFP</string>
+    <string name="hello_world">¡Hola Mundo!</string>
+    <string name="acerca_de_texto">LinkFP es una aplicación para facilitar la búsqueda de empresas donde realizar las prácticas de los estudios de Formación Profesional. Esta aplicación es para el Proyecto Intermodular hecho por:</string>
+    <string name="ayuda_texto">Aquí te ayudamos con el uso de la aplicación.</string>
+    <string name="historia_texto">Esta aplicación fue creada como parte del proyecto intermodular de Formación Profesional.</string>
+    <string name="sobre_nosotros_texto">Información sobre nuestro equipo de desarrollo.</string>
+    <string name="licencia">Licencia</string>
+    <string name="button_move_to_view">Botón para moverse a la pantalla %1$d</string>
+    <string name="button">Botón</string>
+    <string name="configuracion">Configuración</string>
+    <string name="acerca_de">Acerca De</string>
+    <string name="sobre_nosotros">Sobre Nosotros</string>
+    <string name="historia">Historia</string>
+    <string name="ayuda">Ayuda</string>
+
+    <!-- Navegación y Menú Principal -->
+    <string name="menu_principal">Menú Principal</string>
+    <string name="salir_aplicacion">Salir de la aplicación</string>
+    <string name="dialog_salir_titulo">Confirmar Salida</string>
+    <string name="dialog_salir_mensaje">¿Estás seguro de que deseas salir de la aplicación?</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="volver">Volver</string>
+
+    <!-- Configuración y Toasts -->
+    <string name="guardar_cambios">Guardar Cambios</string>
+    <string name="toast_configuracion_guardada">Configuración guardada correctamente.</string>
+    <string name="toast_configuracion_error">Debe activar la casilla de verificación para poder guardar la configuración.</string>
+    <string name="checkbox_estado">Casilla activada: %1$b</string>
+    <string name="selecciona_opcion">Selecciona una opción (Actual: %1$s):</string>
+    <string name="selecciona_desplegable">Selecciona del desplegable (Actual: %1$s):</string>
+    <string name="desplegable_prefix">Desplegable: %1$s</string>
+
+    <!-- Pokédex -->
+    <string name="pokedex">Pokédex</string>
+    <string name="pokemon_tipo">Tipo</string>
+    <string name="cargando_pokemons">Cargando Pokédex...</string>
+
+    <!-- Autenticación y Firebase -->
+    <string name="inicio_sesion">Inicio de Sesión</string>
+    <string name="inicio_sesion_titulo">Iniciar Sesión</string>
+    <string name="inicio_sesion_subtitulo">Ingresa tus credenciales para acceder a tu cuenta</string>
+    <string name="registro">Registro de Usuario</string>
+    <string name="registro_titulo">Crear una Cuenta</string>
+    <string name="registro_subtitulo">Completa tus datos para registrarte en LinkFP</string>
+    <string name="email_label">Correo Electrónico</string>
+    <string name="email_hint">ejemplo@correo.com</string>
+    <string name="password_label">Contraseña</string>
+    <string name="confirm_password_label">Confirmar Contraseña</string>
+    <string name="iniciar_sesion_boton">Iniciar Sesión</string>
+    <string name="registrarse_boton">Registrarse</string>
+    <string name="cerrar_sesion">Cerrar Sesión</string>
+    <string name="sesion_no_iniciada">Sesión no iniciada</string>
+    <string name="usuario_conectado">Usuario: %1$s</string>
+    <string name="ir_a_registro">¿No tienes cuenta? Regístrate aquí</string>
+    <string name="ir_a_inicio_sesion">¿Ya tienes cuenta? Inicia sesión aquí</string>
+    <string name="error_campos_vacios">Por favor, rellena todos los campos obligatorios.</string>
+    <string name="error_contrasenias_no_coinciden">Las contraseñas no coinciden.</string>
+    <string name="error_contrasenia_corta">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="error_email_invalido">El formato del correo electrónico no es válido.</string>
+    <string name="auth_exito_login">¡Sesión iniciada con éxito!</string>
+    <string name="auth_exito_registro">¡Registro realizado con éxito!</string>
+    <string name="auth_error_generico">Error en la autenticación: %1$s</string>
+    <string name="ocultar_contrasenia">Ocultar contraseña</string>
+    <string name="mostrar_contrasenia">Mostrar contraseña</string>
+</resources>
