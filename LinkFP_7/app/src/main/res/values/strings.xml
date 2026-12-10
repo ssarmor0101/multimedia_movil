@@ -82,4 +82,5 @@
     <!-- Cajón de Navegación -->
     <string name="cajon_navegacion">Menú de Navegación</string>
     <string name="cajon_encabezado">LinkFP - Menú</string>
+    <string name="insignia_tareas_pendientes">Tareas pendientes: %1$d</string>
 </resources>

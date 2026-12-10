@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TaskAlt
+import androidx.compose.material3.Badge
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,6 +48,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,6 +61,7 @@ import es.alan_turing.linkfp.R
 import es.alan_turing.linkfp.model.RutasNavegacion
 import es.alan_turing.linkfp.ui.NavegacionApp
 import es.alan_turing.linkfp.viewmodel.AuthViewModel
+import es.alan_turing.linkfp.viewmodel.TareasViewModel
 import kotlinx.coroutines.launch
 
 /**
@@ -90,13 +94,17 @@ private data class ElementoCajon(
 fun NavigationDrawer(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    authViewModel: AuthViewModel = hiltViewModel()
+    authViewModel: AuthViewModel = hiltViewModel(),
+    tareasViewModel: TareasViewModel = hiltViewModel()
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
     // Estado del usuario autenticado actual con Firebase
     val currentUser by authViewModel.currentUser.collectAsState()
+
+    // Conteo en tiempo real de las tareas NO completadas (pendientes)
+    val tareasPendientesCount by tareasViewModel.tareasPendientesCount.collectAsState()
 
     // Obtención del estado de la pila de navegación para identificar la ruta activa
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -215,6 +223,28 @@ fun NavigationDrawer(
                                         contentDescription = item.titulo
                                     )
                                 },
+                                badge = if (item.ruta == RutasNavegacion.Tareas.route && tareasPendientesCount > 0) {
+                                    @Composable {
+                                        val descripcionInsignia = stringResource(
+                                            R.string.insignia_tareas_pendientes,
+                                            tareasPendientesCount
+                                        )
+                                        Badge(
+                                            containerColor = MaterialTheme.colorScheme.error,
+                                            contentColor = MaterialTheme.colorScheme.onError,
+                                            modifier = Modifier.semantics {
+                                                contentDescription = descripcionInsignia
+                                            }
+                                        ) {
+                                            Text(
+                                                text = tareasPendientesCount.toString(),
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 12.sp,
+                                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                    }
+                                } else null,
                                 selected = seleccionado,
                                 onClick = {
                                     scope.launch { drawerState.close() }
@@ -270,7 +300,8 @@ fun NavigationDrawer(
             NavegacionApp(
                 modifier = Modifier.padding(innerPadding),
                 navController = navController,
-                authViewModel = authViewModel
+                authViewModel = authViewModel,
+                tareasViewModel = tareasViewModel
             )
         }
     }

@@ -33,7 +33,7 @@ abstract class BaseDatosMisTareas : RoomDatabase() {
                 Room.databaseBuilder(
                     context.applicationContext,
                     BaseDatosMisTareas::class.java,
-                    "base_datos_mis_tareas"
+                    "base_datos_tareas_linkfp",
                 ).build().also { INSTANCE = it }
             }
         }

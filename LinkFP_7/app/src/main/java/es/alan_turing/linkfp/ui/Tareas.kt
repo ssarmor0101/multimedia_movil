@@ -1,6 +1,10 @@
 package es.alan_turing.linkfp.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +41,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -49,6 +57,8 @@ import androidx.navigation.NavHostController
 import es.alan_turing.linkfp.R
 import es.alan_turing.linkfp.model.tareas.MiTarea
 import es.alan_turing.linkfp.viewmodel.TareasViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * ==============================================================================================
@@ -57,12 +67,18 @@ import es.alan_turing.linkfp.viewmodel.TareasViewModel
  *
  * 1. ¿QUÉ HACE ESTA PANTALLA?:
  *    Muestra la lista de tareas almacenadas localmente en SQLite a través de la librería Room.
- *    Permite crear, marcar como completadas y eliminar tareas de forma interactiva.
+ *    Permite crear, marcar/desmarcar como completadas y eliminar tareas individualmente con animaciones.
  *
- * 2. CÓMO FUNCIONA CON HILT Y ROOM:
+ * 2. CÓMO FUNCIONA CON HILT, ROOM Y ANIMACIONES:
  *    - Inyecta [TareasViewModel] mediante `hiltViewModel()`.
  *    - Recoge el `StateFlow` de tareas de la base de datos usando `collectAsState()`.
+ *    - Utiliza `key = { it.id }` en `LazyColumn` para identificar de forma unívoca cada tarjeta.
+ *    - Aplica [AnimatedVisibility] con retardo mediante corrutinas para evitar la interrupción de la animación al borrar.
  * ==============================================================================================
+ *
+ * @param navController Controlador de navegación para retroceder entre pantallas.
+ * @param modifier Modificador de diseño.
+ * @param tareasViewModel Instancia del ViewModel de tareas inyectada por Hilt.
  */
 @Composable
 fun Tareas(
@@ -147,7 +163,7 @@ fun Tareas(
                     }
                 }
             } else {
-                // Lista reactiva de tareas registradas en Room
+                // Lista reactiva de tareas registradas en Room con identificadores 'key' unívocos
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -215,13 +231,27 @@ fun Tareas(
 
 /**
  * Componible que dibuja cada tarjeta de tarea en la lista.
+ *
+ * Incluye un [Checkbox] para marcar/desmarcar la tarea, tachado de texto en tareas completadas,
+ * un botón con el icono de papelera alineado a la derecha para eliminar la tarea,
+ * y una animación de salida ([AnimatedVisibility] con [shrinkVertically] y [fadeOut]) ejecutada
+ * en una corrutina independiente con un retardo para evitar cortes en la transición.
+ *
+ * @param tarea Objeto [MiTarea] con los datos a renderizar.
+ * @param onToggleCompletada Callback ejecutado al alternar el estado de completada (Checkbox o click en texto).
+ * @param onEliminar Callback ejecutado tras finalizar la animación para borrar la tarea de Room.
+ * @param modifier Modificador de diseño.
  */
 @Composable
 private fun ElementoTarea(
     tarea: MiTarea,
     onToggleCompletada: () -> Unit,
-    onEliminar: () -> Unit
+    onEliminar: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    var estaEliminandose by remember(tarea.id) { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+
     val containerColor by animateColorAsState(
         targetValue = if (tarea.completada) {
             MaterialTheme.colorScheme.surfaceVariant
@@ -231,50 +261,75 @@ private fun ElementoTarea(
         label = "containerColor"
     )
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth()
-            .clickable(onClick = onToggleCompletada),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = containerColor
-        )
+    AnimatedVisibility(
+        visible = !estaEliminandose,
+        exit = shrinkVertically(animationSpec = tween(durationMillis = 400)) +
+                fadeOut(animationSpec = tween(durationMillis = 400))
     ) {
-        Row(
-            modifier = Modifier
+        ElevatedCard(
+            modifier = modifier
                 .fillMaxWidth()
-                .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Checkbox(
-                checked = tarea.completada,
-                onCheckedChange = { onToggleCompletada() }
+                .clickable(onClick = onToggleCompletada),
+            colors = CardDefaults.elevatedCardColors(
+                containerColor = containerColor
             )
-            Spacer(modifier = Modifier.width(8.dp))
-            Column(
-                modifier = Modifier.weight(1f)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = tarea.titulo,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    textDecoration = if (tarea.completada) TextDecoration.LineThrough else TextDecoration.None,
-                    color = if (tarea.completada) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface
+                // Checkbox para marcar o desmarcar la tarea
+                Checkbox(
+                    checked = tarea.completada,
+                    onCheckedChange = { onToggleCompletada() }
                 )
-                if (tarea.descripcion.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(4.dp))
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                // Columna con el título y la descripción (hace toggle al pulsar sobre el texto)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable(onClick = onToggleCompletada)
+                ) {
                     Text(
-                        text = tarea.descripcion,
-                        fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textDecoration = if (tarea.completada) TextDecoration.LineThrough else TextDecoration.None
+                        text = tarea.titulo,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textDecoration = if (tarea.completada) TextDecoration.LineThrough else TextDecoration.None,
+                        color = if (tarea.completada) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface
+                    )
+                    if (tarea.descripcion.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = tarea.descripcion,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textDecoration = if (tarea.completada) TextDecoration.LineThrough else TextDecoration.None
+                        )
+                    }
+                }
+
+                // Icono alineado a la derecha para borrado individual con animación
+                IconButton(
+                    onClick = {
+                        if (!estaEliminandose) {
+                            estaEliminandose = true
+                            coroutineScope.launch {
+                                delay(400)
+                                onEliminar()
+                            }
+                        }
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.eliminar_tarea),
+                        tint = MaterialTheme.colorScheme.error
                     )
                 }
-            }
-            IconButton(onClick = onEliminar) {
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = stringResource(R.string.eliminar_tarea),
-                    tint = MaterialTheme.colorScheme.error
-                )
             }
         }
     }

@@ -83,4 +83,5 @@
     <!-- Navigation Drawer -->
     <string name="cajon_navegacion">Navigation Menu</string>
     <string name="cajon_encabezado">LinkFP - Menu</string>
+    <string name="insignia_tareas_pendientes">Pending tasks: %1$d</string>
 </resources>

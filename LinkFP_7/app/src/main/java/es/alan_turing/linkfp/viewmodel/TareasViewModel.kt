@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import es.alan_turing.linkfp.model.tareas.MiTarea
 import es.alan_turing.linkfp.model.tareas.RepositorioMisTareas
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -25,7 +26,10 @@ import javax.inject.Inject
  * 2. CÓMO SE INTEGRA CON HILT Y ROOM:
  *    - Inyecta [RepositorioMisTareas] a través de Hilt (`@Inject constructor`).
  *    - Transforma el flujo de datos de Room `Flow<List<MiTarea>>` en un `StateFlow` reactivo para Compose.
+ *    - Ofrece un flujo reactivo `tareasPendientesCount` con el número de tareas NO completadas.
  * ==============================================================================================
+ *
+ * @property repositorio Instancia inyectada por Hilt para la gestión de datos de tareas.
  */
 @HiltViewModel
 class TareasViewModel @Inject constructor(
@@ -39,6 +43,15 @@ class TareasViewModel @Inject constructor(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
+        )
+
+    /** Flujo reactivo de enteros que emite la cantidad de tareas NO completadas (pendientes) */
+    val tareasPendientesCount: StateFlow<Int> = repositorio
+        .obtenerCantidadNoCompletadasStream()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 0
         )
 
     /** Estado mutable para la entrada de texto del título */
@@ -57,15 +70,28 @@ class TareasViewModel @Inject constructor(
     var errorTitulo by mutableStateOf(false)
         private set
 
+    /**
+     * Actualiza el valor del título ingresado en el formulario.
+     *
+     * @param nuevoTitulo Nuevo texto de título.
+     */
     fun onTituloChange(nuevoTitulo: String) {
         tituloInput = nuevoTitulo
         if (nuevoTitulo.isNotBlank()) errorTitulo = false
     }
 
+    /**
+     * Actualiza el valor de la descripción ingresada en el formulario.
+     *
+     * @param nuevaDescripcion Nuevo texto de descripción.
+     */
     fun onDescripcionChange(nuevaDescripcion: String) {
         descripcionInput = nuevaDescripcion
     }
 
+    /**
+     * Abre el diálogo para añadir una nueva tarea reseteando los datos del formulario.
+     */
     fun abrirDialogo() {
         tituloInput = ""
         descripcionInput = ""
@@ -73,11 +99,17 @@ class TareasViewModel @Inject constructor(
         mostrarDialogo = true
     }
 
+    /**
+     * Cierra el diálogo de nueva tarea.
+     */
     fun cerrarDialogo() {
         mostrarDialogo = false
         errorTitulo = false
     }
 
+    /**
+     * Inserta una nueva tarea en la base de datos Room de forma asíncrona.
+     */
     fun agregarTarea() {
         if (tituloInput.isBlank()) {
             errorTitulo = true
@@ -93,14 +125,38 @@ class TareasViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Modifica una tarea alternando su estado entre completada y pendiente en la base de datos.
+     *
+     * @param tarea Instancia de [MiTarea] a modificar.
+     */
     fun cambiarEstadoTarea(tarea: MiTarea) {
         viewModelScope.launch {
             repositorio.actualizarTarea(tarea.copy(completada = !tarea.completada))
         }
     }
 
+    /**
+     * Elimina de forma inmediata una tarea concreta de la base de datos.
+     *
+     * @param tarea Instancia de [MiTarea] a eliminar.
+     */
     fun eliminarTarea(tarea: MiTarea) {
         viewModelScope.launch {
+            repositorio.eliminarTarea(tarea)
+        }
+    }
+
+    /**
+     * Elimina una tarea tras un tiempo de retardo en otra corrutina para permitir
+     * que la animación de salida en Compose se complete antes de alterar la BBDD.
+     *
+     * @param tarea Instancia de [MiTarea] a borrar.
+     * @param retardoMs Tiempo de retardo en milisegundos (por defecto 400ms).
+     */
+    fun eliminarTareaConRetraso(tarea: MiTarea, retardoMs: Long = 400L) {
+        viewModelScope.launch {
+            delay(retardoMs)
             repositorio.eliminarTarea(tarea)
         }
     }

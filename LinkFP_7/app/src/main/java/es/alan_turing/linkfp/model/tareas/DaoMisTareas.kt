@@ -28,9 +28,19 @@ interface DaoMisTareas {
 
     /**
      * Obtiene el flujo constante de todas las tareas ordenadas por fecha de creación descendente.
+     *
+     * @return [Flow] con la lista completa de tareas.
      */
     @Query("SELECT * FROM mis_tareas ORDER BY fechaCreacion DESC")
     fun obtenerTodas(): Flow<List<MiTarea>>
+
+    /**
+     * Obtiene un flujo reactivo que emite el número total de tareas que NO están marcadas como completadas.
+     *
+     * @return [Flow] de enteros con la cantidad de tareas pendientes.
+     */
+    @Query("SELECT COUNT(*) FROM mis_tareas WHERE completada = 0")
+    fun obtenerCantidadNoCompletadas(): Flow<Int>
 
     /**
      * Obtiene una tarea específica por su ID.

@@ -11,6 +11,7 @@ import es.alan_turing.linkfp.model.RutasNavegacion
 import es.alan_turing.linkfp.ui.auth.InicioSesion
 import es.alan_turing.linkfp.ui.auth.Registro
 import es.alan_turing.linkfp.viewmodel.AuthViewModel
+import es.alan_turing.linkfp.viewmodel.TareasViewModel
 
 /**
  * ==============================================================================================
@@ -30,8 +31,8 @@ import es.alan_turing.linkfp.viewmodel.AuthViewModel
  *       - Se crea e inicializa mediante `rememberNavController()`.
  *
  *    B) COMPARTICIÓN DE VIEWMODEL CON DAGGER HILT (`hiltViewModel()`):
- *       - Al instanciar `authViewModel: AuthViewModel = hiltViewModel()` en el ámbito de `NavegacionApp`,
- *         Hilt inyecta la instancia del ViewModel acoplada al ciclo de vida del grafo de navegación.
+ *       - Al instanciar `authViewModel: AuthViewModel = hiltViewModel()` y `tareasViewModel: TareasViewModel = hiltViewModel()`,
+ *         Hilt inyecta las instancias de los ViewModels acopladas al ciclo de vida del contenedor de navegación.
  *
  *    C) EL CONTENEDOR DE NAVEGACIÓN (`NavHost`):
  *       - Recibe el `navController` y la ruta inicial (`startDestination`).
@@ -41,6 +42,7 @@ import es.alan_turing.linkfp.viewmodel.AuthViewModel
  * @param modifier Modificador de diseño para ajustar márgenes e insets (Padding del Scaffold).
  * @param navController Instancia del controlador de navegación (por defecto `rememberNavController()`).
  * @param authViewModel Instancia compartida del ViewModel de autenticación inyectada por Hilt.
+ * @param tareasViewModel Instancia compartida del ViewModel de tareas inyectada por Hilt.
  * @param startDestination Ruta inicial donde arrancará la aplicación (por defecto `Principal`).
  */
 @Composable
@@ -48,6 +50,7 @@ fun NavegacionApp(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
     authViewModel: AuthViewModel = hiltViewModel(),
+    tareasViewModel: TareasViewModel = hiltViewModel(),
     startDestination: String = RutasNavegacion.Principal.route,
 ) {
     // NavHost vincula el controlador de navegación con el mapa/gráfico de pantallas
@@ -112,7 +115,10 @@ fun NavegacionApp(
 
         // Pantalla Mis Tareas (Room SQLite)
         composable(RutasNavegacion.Tareas.route) {
-            Tareas(navController = navController)
+            Tareas(
+                navController = navController,
+                tareasViewModel = tareasViewModel
+            )
         }
     }
 }
