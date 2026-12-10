@@ -59,6 +59,7 @@ import es.alan_turing.linkfp.model.tareas.MiTarea
 import es.alan_turing.linkfp.viewmodel.TareasViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * ==============================================================================================
@@ -318,7 +319,7 @@ private fun ElementoTarea(
                         if (!estaEliminandose) {
                             estaEliminandose = true
                             coroutineScope.launch {
-                                delay(400)
+                                delay(400.milliseconds)
                                 onEliminar()
                             }
                         }
