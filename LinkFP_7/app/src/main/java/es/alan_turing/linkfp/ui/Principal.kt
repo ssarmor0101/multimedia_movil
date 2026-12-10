@@ -1,6 +1,5 @@
 package es.alan_turing.linkfp.ui
 
-import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,36 +14,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.CatchingPokemon
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TaskAlt
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -84,9 +71,6 @@ fun Principal(
     modifier: Modifier = Modifier,
     authViewModel: AuthViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
-    var showExitDialog by remember { mutableStateOf(value = false) }
-
     // Observamos la sesión del usuario actual desde Firebase
     val currentUser by authViewModel.currentUser.collectAsState()
 
@@ -113,7 +97,7 @@ fun Principal(
         }
 
         // ==========================================================================================
-        // TARJETA DE ESTADO DE SESIÓN Y BOTÓN DE INICIO / FINALIZACIÓN DE SESIÓN (REQUISITO RÚBRICA)
+        // TARJETA DE ESTADO DE SESIÓN Y BOTÓN DE INICIO / FINALIZACIÓN DE SESIÓN
         // ==========================================================================================
         Card(
             modifier = Modifier
@@ -203,95 +187,6 @@ fun Principal(
             icon = Icons.Default.Settings,
             onClick = { navController.navigate(RutasNavegacion.Configuracion.route) },
         )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Acerca De -> Navega a la ruta "acerca_de"
-        MenuItemCard(
-            title = stringResource(R.string.acerca_de),
-            icon = Icons.Default.Info,
-            onClick = { navController.navigate(RutasNavegacion.AcercaDe.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Ayuda -> Navega a la ruta "ayuda"
-        MenuItemCard(
-            title = stringResource(R.string.ayuda),
-            icon = Icons.AutoMirrored.Filled.Help,
-            onClick = { navController.navigate(RutasNavegacion.Ayuda.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Historia -> Navega a la ruta "historia"
-        MenuItemCard(
-            title = stringResource(R.string.historia),
-            icon = Icons.Default.History,
-            onClick = { navController.navigate(RutasNavegacion.Historia.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Sobre Nosotros -> Navega a la ruta "sobre_nosotros"
-        MenuItemCard(
-            title = stringResource(R.string.sobre_nosotros),
-            icon = Icons.Default.Group,
-            onClick = { navController.navigate(RutasNavegacion.SobreNosotros.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Pokédex -> Navega a la ruta "pokedex"
-        MenuItemCard(
-            title = stringResource(R.string.pokedex),
-            icon = Icons.Default.CatchingPokemon,
-            onClick = { navController.navigate(RutasNavegacion.Pokedex.route) },
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Opción: Salir de la aplicación -> Abre diálogo de confirmación
-        MenuItemCard(
-            title = stringResource(R.string.salir_aplicacion),
-            icon = Icons.AutoMirrored.Filled.ExitToApp,
-            onClick = { showExitDialog = true },
-            isDestructive = true,
-        )
-    }
-
-    // Diálogo de confirmación (AlertDialog) para salir de la aplicación
-    if (showExitDialog) {
-        AlertDialog(
-            onDismissRequest = { showExitDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.dialog_salir_titulo),
-                    fontWeight = FontWeight.Bold,
-                )
-            },
-            text = {
-                Text(text = stringResource(R.string.dialog_salir_mensaje))
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showExitDialog = false
-                        // Cierra la actividad de la aplicación de forma limpia
-                        (context as? Activity)?.finish()
-                    },
-                ) {
-                    Text(text = stringResource(R.string.confirmar))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(
-                    onClick = { showExitDialog = false },
-                ) {
-                    Text(text = stringResource(R.string.cancelar))
-                }
-            },
-        )
     }
 }
 
@@ -301,7 +196,7 @@ fun Principal(
  * @param title Texto que se muestra en la tarjeta.
  * @param icon Icono descriptivo.
  * @param onClick Acción a ejecutar al pulsar la tarjeta.
- * @param isDestructive Si es verdadero, resalta visualmente la opción como destructiva (e.g., Salir).
+ * @param isDestructive Si es verdadero, resalta visualmente la opción como destructiva.
  */
 @Composable
 private fun MenuItemCard(

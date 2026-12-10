@@ -1,5 +1,6 @@
 package es.alan_turing.linkfp.ui.navigationdrawer
 
+import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.CatchingPokemon
@@ -25,7 +27,9 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TaskAlt
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
+import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +41,7 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -44,9 +49,13 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -87,6 +96,7 @@ private data class ElementoCajon(
  *    - `rememberCoroutineScope` para ejecutar de forma asíncrona `drawerState.open()` y `drawerState.close()`.
  *    - `NavigationDrawerItem` renderiza cada opción resaltando la pantalla activa de acuerdo a
  *      `currentBackStackEntryAsState()`.
+ *    - Permite salir de la aplicación mediante un elemento dedicado y un [AlertDialog] de confirmación.
  * ==============================================================================================
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -97,8 +107,12 @@ fun NavigationDrawer(
     authViewModel: AuthViewModel = hiltViewModel(),
     tareasViewModel: TareasViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+
+    // Estado para mostrar/ocultar el diálogo de salir de la aplicación
+    var showExitDialog by remember { mutableStateOf(false) }
 
     // Estado del usuario autenticado actual con Firebase
     val currentUser by authViewModel.currentUser.collectAsState()
@@ -266,6 +280,35 @@ fun NavigationDrawer(
                                 modifier = Modifier.padding(vertical = 4.dp)
                             )
                         }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+                        // Opción: Salir de la aplicación
+                        NavigationDrawerItem(
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.salir_aplicacion),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                                    contentDescription = stringResource(R.string.salir_aplicacion)
+                                )
+                            },
+                            selected = false,
+                            onClick = {
+                                scope.launch { drawerState.close() }
+                                showExitDialog = true
+                            },
+                            colors = NavigationDrawerItemDefaults.colors(
+                                unselectedContainerColor = MaterialTheme.colorScheme.errorContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onErrorContainer,
+                                unselectedTextColor = MaterialTheme.colorScheme.onErrorContainer
+                            ),
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
                     }
                 }
             }
@@ -304,5 +347,38 @@ fun NavigationDrawer(
                 tareasViewModel = tareasViewModel
             )
         }
+    }
+
+    // Diálogo de confirmación para salir de la aplicación
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = {
+                Text(
+                    text = stringResource(R.string.dialog_salir_titulo),
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(text = stringResource(R.string.dialog_salir_mensaje))
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showExitDialog = false
+                        (context as? Activity)?.finish()
+                    }
+                ) {
+                    Text(text = stringResource(R.string.confirmar))
+                }
+            },
+            dismissButton = {
+                OutlinedButton(
+                    onClick = { showExitDialog = false }
+                ) {
+                    Text(text = stringResource(R.string.cancelar))
+                }
+            }
+        )
     }
 }
