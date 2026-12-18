@@ -1,0 +1,21 @@
+<!--
+    Textos de la aplicación. Tenerlos aquí, y no escritos en el código, permite traducir la app
+    creando otras carpetas (values-en/strings.xml, values-fr/strings.xml...) sin tocar el código.
+    Desde Compose se leen con stringResource(R.string.nombre).
+-->
+<resources>
+    <string name="app_name">CameraX-TFLite</string>
+
+    <!-- Pantalla de permisos -->
+    <string name="permiso_explicacion">¡Uupps! ¡Parece que no podemos acceder a la cámara de tu dispositivo! ¡Concédenos permisos para utilizar la aplicación!</string>
+    <string name="permiso_bienvenida">¡Hola! ¡Necesitamos tu cámara para hacer nuestra magia! ✨\n¡Concédenos permisos y empecemos! 🎉</string>
+    <string name="permiso_boton">¡Libera tu cámara!</string>
+
+    <!-- Panel de resultados -->
+    <string name="instrucciones">Toca un objeto en la pantalla para identificarlo</string>
+    <string name="analizando">Analizando…</string>
+    <!-- %1$s y %2$.1f son marcadores: se sustituyen por el 1.er argumento (texto) y el 2.º
+         (número real con 1 decimal). %% representa el carácter % literal. -->
+    <string name="resultado_clasificacion">%1$s (%2$.1f %%)</string>
+    <string name="error_clasificacion">No se ha podido analizar la imagen. Inténtalo de nuevo.</string>
+</resources>

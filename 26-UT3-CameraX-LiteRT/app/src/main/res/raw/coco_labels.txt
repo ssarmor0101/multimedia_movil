@@ -1,0 +1,91 @@
+fondo
+persona
+bicicleta
+coche
+moto
+avión
+autobús
+tren
+camión
+barco
+semáforo
+boca de incendios
+N/A
+señal de stop
+parquímetro
+banco
+pájaro
+gato
+perro
+caballo
+oveja
+vaca
+elefante
+oso
+cebra
+jirafa
+N/A
+mochila
+paraguas
+N/A
+N/A
+bolso
+corbata
+maleta
+frisbi
+esquís
+snowboard
+balón
+cometa
+bate de béisbol
+guante de béisbol
+monopatín
+tabla de surf
+raqueta de tenis
+botella
+N/A
+copa de vino
+taza
+tenedor
+cuchillo
+cuchara
+cuenco
+plátano
+manzana
+sándwich
+naranja
+brócoli
+zanahoria
+perrito caliente
+pizza
+dónut
+tarta
+silla
+sofá
+planta en maceta
+cama
+N/A
+mesa de comedor
+N/A
+N/A
+inodoro
+N/A
+televisor
+portátil
+ratón
+mando a distancia
+teclado
+móvil
+microondas
+horno
+tostadora
+fregadero
+frigorífico
+N/A
+libro
+reloj
+jarrón
+tijeras
+osito de peluche
+secador de pelo
+cepillo de dientes
